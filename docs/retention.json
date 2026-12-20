@@ -1,0 +1,58 @@
+{
+  "minimumRetentionDays": 30,
+  "capBytes": 209715200,
+  "policy": "Never automatically delete retained assets; report cap conflicts. This ledger covers this project only; shared global budget requires owner accounting.",
+  "assets": {
+    "assets/style.840e191badbfe045.css": {
+      "bytes": 3034,
+      "retiredAt": "2026-12-20T17:48:05.158Z"
+    },
+    "assets/game.da45932fef13a497.js": {
+      "bytes": 6087,
+      "retiredAt": "2026-12-20T17:48:05.158Z"
+    },
+    "assets/style.f6ee8c73bd9c9cf9.css": {
+      "bytes": 2948,
+      "retiredAt": "2026-12-20T17:48:05.158Z"
+    },
+    "assets/style.f92d0e92a171c765.css": {
+      "bytes": 2946,
+      "retiredAt": "2026-12-20T17:48:05.158Z"
+    },
+    "assets/style.7dbc55728e7a8b64.css": {
+      "bytes": 4452,
+      "retiredAt": null
+    },
+    "assets/game.65f8a5ea1e935093.js": {
+      "bytes": 6418,
+      "retiredAt": "2026-12-20T17:50:07.894Z"
+    },
+    "assets/game.df4a461d6a2cdaa0.js": {
+      "bytes": 6496,
+      "retiredAt": null
+    }
+  },
+  "historical": [
+    {
+      "commit": "373f7e832b4987df1833ecf74d791c205bbd5b5d",
+      "dependencies": {
+        "style.css": "assets/style.840e191badbfe045.css",
+        "game.js": "assets/game.da45932fef13a497.js"
+      }
+    },
+    {
+      "commit": "5968b58e6be35ce06ee31a71134e80adad09f6ad",
+      "dependencies": {
+        "style.css": "assets/style.f6ee8c73bd9c9cf9.css",
+        "game.js": "assets/game.da45932fef13a497.js"
+      }
+    },
+    {
+      "commit": "05900e679a6ad38ba8a63ad6bc4dadfe4e5ed113",
+      "dependencies": {
+        "style.css": "assets/style.f92d0e92a171c765.css",
+        "game.js": "assets/game.da45932fef13a497.js"
+      }
+    }
+  ]
+}

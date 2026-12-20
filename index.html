@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Christmas crossword</title><script>window.crosswordEarlyTimer=setTimeout(function(){if(!window.crosswordStarted){var box=document.getElementById('recovery');if(box)box.hidden=false;var retry=document.getElementById('retry-startup');if(retry)retry.onclick=function(){location.reload();};}},8000);</script><link rel="stylesheet" href="./style.css?v=20261030-6"></head>
+<body><aside id="recovery" role="alert" hidden style="position:fixed;z-index:10;top:5%;left:5%;right:5%;background:white;padding:16px;color:#183a36;text-align:center"><p>The crossword could not start. Please try again.</p><button id="retry-startup">Retry</button></aside><main id="game" aria-label="Christmas crossword">
+<section class="question-panel"><nav aria-label="Question navigation"><button id="previous" aria-label="Previous question">‹</button><span id="counter"></span><button id="next" aria-label="Next question">›</button></nav><h1 id="question"></h1></section>
+<div id="grid" role="group" aria-label="Crossword grid"></div>
+<section class="bottom"><div class="secret-label">SECRET WORD</div><div id="secret" aria-label="Secret word"></div><div class="actions"><button id="check">Check word</button><button id="restart">Restart</button></div><p id="status" role="status" aria-live="polite">Choose a word and type your answer.</p></section>
+<dialog id="confirmation"><form method="dialog"><p>Clear your answers and start again?</p><div><button value="cancel">Keep playing</button><button value="restart">Restart</button></div></form></dialog>
+</main><!-- RUNTIME -->
+<script type="module" src="./game.js?v=20261030-4"></script></body></html>

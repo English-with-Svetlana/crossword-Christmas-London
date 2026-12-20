@@ -1,8 +1,63 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Christmas crossword</title><link rel="stylesheet" href="./style.css?v=840e191badbfe045"></head>
-<body><main id="game" aria-label="Christmas crossword">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Christmas crossword</title><script>window.crosswordEarlyTimer=setTimeout(function(){if(!window.crosswordStarted){var box=document.getElementById('recovery');if(box)box.hidden=false;var retry=document.getElementById('retry-startup');if(retry)retry.onclick=function(){location.reload();};}},8000);</script><link rel="stylesheet" href="./assets/style.7dbc55728e7a8b64.css"></head>
+<body><aside id="recovery" role="alert" hidden style="position:fixed;z-index:10;top:5%;left:5%;right:5%;background:white;padding:16px;color:#183a36;text-align:center"><p>The crossword could not start. Please try again.</p><button id="retry-startup">Retry</button></aside><main id="game" aria-label="Christmas crossword">
 <section class="question-panel"><nav aria-label="Question navigation"><button id="previous" aria-label="Previous question">‹</button><span id="counter"></span><button id="next" aria-label="Next question">›</button></nav><h1 id="question"></h1></section>
 <div id="grid" role="group" aria-label="Crossword grid"></div>
 <section class="bottom"><div class="secret-label">SECRET WORD</div><div id="secret" aria-label="Secret word"></div><div class="actions"><button id="check">Check word</button><button id="restart">Restart</button></div><p id="status" role="status" aria-live="polite">Choose a word and type your answer.</p></section>
 <dialog id="confirmation"><form method="dialog"><p>Clear your answers and start again?</p><div><button value="cancel">Keep playing</button><button value="restart">Restart</button></div></form></dialog>
-</main><script type="module" src="./game.js?v=da45932fef13a497"></script></body></html>
+</main><script>window.crosswordRelease="76507b9253173762";
+/* Independent recovery, essential sizing and conservative release checking. */
+(function () {
+  'use strict';
+  if (window.crosswordRuntime) return;
+  var ready = false, touched = false, timer, checkTimer;
+  var recovery = document.getElementById('recovery');
+  var game = document.getElementById('game');
+  function fail() { if (!ready) recovery.hidden = false; }
+  function resize() {
+    if (window.CSS && CSS.supports && CSS.supports('container-type', 'inline-size') && CSS.supports('width', '1cqw') && CSS.supports('width', 'min(1px, 2px)')) return;
+    var size = Math.min(document.documentElement.clientWidth, document.documentElement.clientHeight);
+    game.style.width = size + 'px'; game.style.height = size + 'px';
+    var content = size * .97;
+    if (window.getComputedStyle) { var style = window.getComputedStyle(game); content = game.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight); }
+    game.style.setProperty('--unit', (content / 100) + 'px');
+    game.style.setProperty('--cell-size', 'calc(4.4 * var(--unit))');
+    game.style.setProperty('--cell-gap', 'calc(.25 * var(--unit))');
+  }
+  resize(); window.addEventListener('resize', resize);
+  ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'input', 'paste', 'focusin'].forEach(function (name) {
+    game.addEventListener(name, function () { touched = true; }, true);
+  });
+  window.addEventListener('error', fail, true);
+  window.addEventListener('unhandledrejection', fail);
+  document.getElementById('retry-startup').onclick = function () { window.location.reload(); };
+  timer = window.setTimeout(fail, 8000);
+  function schedule() { checkTimer = window.setTimeout(check, 300000); }
+  function check() {
+    if (document.hidden) { schedule(); return; }
+    var request = new XMLHttpRequest();
+    request.open('GET', './release.json?t=' + Date.now(), true); request.timeout = 5000;
+    var ended = false;
+    function finish() { if (!ended) { ended = true; schedule(); } }
+    request.onload = function () {
+      try {
+        var next = JSON.parse(request.responseText);
+        if (request.status === 200 && /^[a-f0-9]{16}$/.test(next.release) && next.release !== window.crosswordRelease && !touched && ready) {
+          // Fail closed if session storage is unavailable; one automatic reload per tab.
+          if (!sessionStorage.getItem('crossword-auto-reloaded')) {
+            sessionStorage.setItem('crossword-auto-reloaded', next.release);
+            if (!touched) window.location.replace('./?release=' + next.release);
+          }
+        }
+      } catch (_) {} finally { finish(); }
+    };
+    request.onerror = request.ontimeout = request.onabort = finish;
+    try { request.send(); } catch (_) { finish(); }
+  }
+  window.crosswordRuntime = {
+    ready: function () { if (!document.querySelector('link[rel=stylesheet]').sheet) { fail(); return; } if (ready) return; ready = true; window.crosswordStarted = true; clearTimeout(window.crosswordEarlyTimer); clearTimeout(timer); recovery.hidden = true; checkTimer = window.setTimeout(check, 60000); },
+    fail: fail
+  };
+}());
+</script>
+<script src="./assets/game.df4a461d6a2cdaa0.js"></script></body></html>
